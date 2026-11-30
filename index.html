@@ -868,9 +868,50 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 <script>
 
 class Component extends DCLogic {
+  navOf(s) {
+    s = s || {};
+    const nav = { screen: s.screen || 'home' };
+    if (nav.screen === 'org') nav.orgId = s.orgId || 'mesa';
+    if (nav.screen === 'act') { if (s.actId) nav.actId = s.actId; else nav.action = s.action || 'goods'; }
+    return nav;
+  }
+  navHash(nav) {
+    if (nav.screen === 'home') return location.pathname + location.search;
+    if (nav.screen === 'org') return '#/org/' + nav.orgId;
+    if (nav.screen === 'act') return nav.actId ? '#/act/' + nav.actId : '#/act/type/' + nav.action;
+    return '#/' + nav.screen;
+  }
+  navFromHash() {
+    const h = (location.hash || '').replace(/^#\/?/, '');
+    if (location.hash.indexOf('#/') !== 0 || !h) return null;
+    const p = h.split('/').map(decodeURIComponent);
+    if (p[0] === 'org' && p[1]) return { screen: 'org', orgId: p[1] };
+    if (p[0] === 'act' && p[1] === 'type' && p[2]) return { screen: 'act', action: p[2], actId: undefined };
+    if (p[0] === 'act' && p[1]) return { screen: 'act', actId: p[1] };
+    if (['results', 'ratings', 'share', 'suggest'].indexOf(p[0]) >= 0) return { screen: p[0] };
+    return null;
+  }
+  applyNav(nav) {
+    this.popping = true;
+    try { this.setState(Object.assign({ orgId: undefined, actId: undefined, menuOpen: false, done: false }, nav)); } finally { this.popping = false; }
+  }
+  componentDidMount() {
+    const start = this.navFromHash();
+    if (start) this.applyNav(start);
+    try { history.replaceState({ lookout: this.navOf(this.state) }, '', location.href); } catch (e) {}
+    window.addEventListener('popstate', (e) => {
+      const nav = e.state && e.state.lookout ? e.state.lookout : (this.navFromHash() || (location.hash ? null : { screen: 'home' }));
+      if (nav) this.applyNav(nav);
+    });
+  }
   componentDidUpdate(prevProps, prevState) {
     const p = prevState || {}, n = this.state || {};
-    if (p.screen !== n.screen || p.orgId !== n.orgId || p.actId !== n.actId) { try { window.scrollTo(0, 0); } catch (e) {} }
+    const moved = p.screen !== n.screen || p.orgId !== n.orgId || p.actId !== n.actId || (n.screen === 'act' && !n.actId && p.action !== n.action);
+    if (moved) { try { window.scrollTo(0, 0); } catch (e) {} }
+    if (moved && !this.popping) {
+      const nav = this.navOf(n);
+      try { history.pushState({ lookout: nav }, '', this.navHash(nav)); } catch (e) {}
+    }
   }
   renderVals() {
     const st = Object.assign({
