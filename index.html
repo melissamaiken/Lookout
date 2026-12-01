@@ -1015,7 +1015,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const st = Object.assign({
-      screen: 'home', causes: { families: true }, ways: { time: true, goods: true },
+      screen: 'home', causes: { holiday: true }, ways: { time: true, goods: true },
       whereMode: 'drive', drive: '30 min', town: 'Anywhere', sort: 'Soonest',
       chips: {}, who: 'Any', saved: {},
       action: 'goods', done: false, copied: false, digest: 'Monthly'
@@ -1315,7 +1315,9 @@ class Component extends DCLogic {
     const rich = TF_RICH[actRow.id] ? acts[TF_RICH[actRow.id]] : null;
     const actHref = actRow.href || actOrg.site || '#';
     const actHost = actHref.indexOf('mailto:') === 0 ? '' : actHref.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
-    const genericSteps = [actRow.cadence + '.'].concat(actRow.badges).concat([actRow.type === 'money' ? 'You give on ' + actOrg.name + '’s own donation page. Lookout never handles money.' : 'The next step happens on ' + actOrg.name + '’s website. Lookout never asks for your personal details.']);
+    const ACT_NOTES = {"n20": ["Pay by card or bank transfer", "Monthly gifts on Colorado Gives can be matched"], "h2": ["Their staff shop for you", "Gift cards accepted"], "h6": ["Give once or set up recurring gifts"], "c1": ["Founded in 1984", "Serves 20,000+ people a year"], "u3": ["Serves youth ages 15 to 24"], "s2": ["Helped 10,000+ people in 2024"], "j2": ["Funds transitional housing for families"], "m3": ["The first United Way in the U.S."], "e3": ["Funds food, housing and financial help"], "sc3": ["Early giving is open now"], "v3": ["Helps people experiencing homelessness"], "ss1": ["Serves up to 200 people a day"], "a3": ["Members pay what they can for services"], "f1": ["Funds 15 Future Centers in DPS high schools"], "up1": ["Gifts may qualify for the Colorado Child Care tax credit"], "fb2": ["Serves Colorado and Wyoming"], "mc2": ["Food donations welcome too"], "j3": ["Parents pay $5 a gift at the store", "Volunteers needed Sat, Dec 5"], "sv1": ["Serves Medicaid families at home"], "am1": ["Serves families referred by school social workers"], "dh2": ["Funds meals all season in their shelters", "Option exists to start your own fundraiser"], "ih2": ["Every pack supports their programs"]};
+    const moneyWhen = (c) => /^any ?time/i.test(c) ? 'Donations accepted anytime' + c.replace(/^any ?time/i, '').replace(/^\s*·\s*/, ', ') : /^seasonal\s*·\s*/i.test(c) ? 'Seasonal campaign: ' + c.replace(/^seasonal\s*·\s*/i, '') : c;
+    const genericSteps = [(actRow.type === 'money' ? moneyWhen(actRow.cadence) : actRow.cadence).replace(/\.?$/, '.')].concat(actRow.type === 'money' && ACT_NOTES[actRow.id] ? ACT_NOTES[actRow.id] : actRow.badges).concat([actRow.type === 'money' ? 'You give on ' + actOrg.name + '’s own donation page. Lookout never handles money.' : 'The next step happens on ' + actOrg.name + '’s website. Lookout never asks for your personal details.']);
     const actSaved = !!st.saved[actRow.id];
     const act = {
       orgName: actOrg.name, typeLabel: T[actRow.type].label, badgeStyle: badge(actRow.type), shapeStyle: shapeStyle(actRow.type, 12),
