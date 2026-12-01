@@ -33,22 +33,23 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 }
 </style>
 <script>
-/* Visitor stats (GoatCounter). Put the site code between the quotes, e.g. 'lookout'. Leave empty to turn stats off. */
+/* Visitor stats (Microsoft Clarity, project zmf41z5kiu). Set ID to '' to turn stats off. */
 (function () {
-  var CODE = 'lookout-co';
-  var q = [], ready = false;
-  function flush() { if (!window.goatcounter || !window.goatcounter.count) return; ready = true; while (q.length) { try { window.goatcounter.count(q.shift()); } catch (e) {} } }
+  var ID = 'zmf41z5kiu';
+  function name(path) { return String(path).replace(/^\/+/, '').replace(/[^a-z0-9]+/gi, '_').replace(/^_+|_+$/g, '').toLowerCase() || 'home'; }
   window.lookoutTrack = function (o) {
-    if (!CODE || !o || !o.path) return;
-    q.push(o); if (ready) flush();
+    if (!ID || !o || !o.path || typeof window.clarity !== 'function') return;
+    try {
+      if (o.event) { window.clarity('event', name(o.path)); }
+      else { window.clarity('set', 'lookout_page', o.path); window.clarity('event', 'view_' + name(o.path)); }
+    } catch (e) {}
   };
-  if (CODE) {
-    window.goatcounter = { no_onload: true };
-    var sc = document.createElement('script');
-    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
-    sc.setAttribute('data-goatcounter', 'https://' + CODE + '.goatcounter.com/count');
-    sc.onload = flush;
-    document.head.appendChild(sc);
+  if (ID) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', ID);
   }
 })();
 </script>
@@ -795,7 +796,7 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
     </div>
 
     <sc-if value="{{sugNotSent}}" hint-placeholder-val="{{true}}">
-    <form onSubmit="{{sendSuggestion}}" style="background:#FFFFFF;border:1px solid #C9D6DC;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:18px">
+    <form onSubmit="{{sendSuggestion}}" data-clarity-mask="true" style="background:#FFFFFF;border:1px solid #C9D6DC;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:18px">
       <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
         <legend style="font-size:15px;font-weight:600;margin-bottom:10px">What’s your suggestion about?</legend>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
