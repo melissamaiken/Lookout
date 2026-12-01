@@ -998,7 +998,7 @@ class Component extends DCLogic {
     const multi = (labels) => labels.map((label) => ({ label: label, pressed: String(!!st.chips[label]), style: chipStyle(!!st.chips[label]), pick: () => { const c = Object.assign({}, st.chips); c[label] = !c[label]; set({ chips: c }); } }));
 
     const favCount = Object.keys(st.saved || {}).filter((k) => st.saved[k]).length;
-    const navDefs = [['Find a cause', 'home', ['home', 'results', 'act']], ['Explore organizations', 'org', ['org']], ['My favorites' + (favCount ? ' · ' + favCount : ''), 'share', ['share']], ['About Lookout', 'ratings', ['ratings']], ['Suggestions', 'suggest', ['suggest']]];
+    const navDefs = [['Find a cause', 'home', ['home', 'results', 'act']], ['Explore organizations', 'org', ['org']], ['About Lookout', 'ratings', ['ratings']], ['Suggestions', 'suggest', ['suggest']], ['My favorites' + (favCount ? ' · ' + favCount : ''), 'share', ['share']]];
     const menuItem = (d) => {
       const on = d[2].indexOf(st.screen) >= 0;
       return {
