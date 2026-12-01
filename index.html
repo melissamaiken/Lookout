@@ -32,6 +32,26 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 [style*="margin-left:auto"]{display:none!important}
 }
 </style>
+<script>
+/* Visitor stats (GoatCounter). Put the site code between the quotes, e.g. 'lookout'. Leave empty to turn stats off. */
+(function () {
+  var CODE = '';
+  var q = [], ready = false;
+  function flush() { if (!window.goatcounter || !window.goatcounter.count) return; ready = true; while (q.length) { try { window.goatcounter.count(q.shift()); } catch (e) {} } }
+  window.lookoutTrack = function (o) {
+    if (!CODE || !o || !o.path) return;
+    q.push(o); if (ready) flush();
+  };
+  if (CODE) {
+    window.goatcounter = { no_onload: true };
+    var sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.setAttribute('data-goatcounter', 'https://' + CODE + '.goatcounter.com/count');
+    sc.onload = flush;
+    document.head.appendChild(sc);
+  }
+})();
+</script>
 </head>
 <body>
 <div id="app"></div>
@@ -943,9 +963,34 @@ class Component extends DCLogic {
     this.popping = true;
     try { this.setState(Object.assign({ orgId: undefined, actId: undefined, viewIds: undefined, menuOpen: false, orgListOpen: false, done: false }, nav)); } finally { this.popping = false; }
   }
+  gcEvent(path, title) { try { window.lookoutTrack({ path: path, title: title, event: true }); } catch (e) {} }
+  gcPage() {
+    const nav = this.navOf(this.state);
+    let path = this.navHash(nav).replace(/^#/, '');
+    if (nav.screen === 'home') path = '/';
+    if (nav.screen === 'share') path = nav.viewIds ? '/shared-list' : '/favorites';
+    try { window.lookoutTrack({ path: path, title: (this.gcCtx && this.gcCtx.title) || 'Lookout' }); } catch (e) {}
+  }
+  gcClick(e) {
+    const a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.indexOf('sms:') === 0) return this.gcEvent('share/text', 'Shared favorites by text');
+    if (href.indexOf('mailto:') === 0) return this.gcEvent('share/email', 'Shared favorites by email');
+    if (!/^https?:/.test(href)) return;
+    if (/charitynavigator|charitywatch|propublica|guidestar|candid\.org/.test(href)) return;
+    const ctx = this.gcCtx || {}; const hit = ctx.actHref === href ? [ctx.orgId, ctx.actKind] : (this.gcLinks || {})[href];
+    let org = hit ? hit[0] : ctx.orgId, kind = hit ? hit[1] : null;
+    if (!org) return;
+    if (!kind) { const t = (a.textContent || '') + ' ' + href; kind = /donat|give|nest builder|sponsor|qgiv|checkout/i.test(t) ? 'donate' : /amazon|wish/i.test(t) ? 'wish-list' : /website/i.test(t) ? 'website' : 'other'; }
+    this.gcEvent('click/' + org + '/' + kind, ctx.nameOf ? ctx.nameOf(org) + ' · ' + kind : org + ' · ' + kind);
+  }
   componentDidMount() {
     const start = this.navFromHash();
     if (start) this.applyNav(start);
+    if (start && start.viewIds) this.gcEvent('share/opened-shared-list', 'Opened a shared list');
+    this.gcPage();
+    document.addEventListener('click', (e) => this.gcClick(e), true);
     try { history.replaceState({ lookout: this.navOf(this.state) }, '', location.href); } catch (e) {}
     document.addEventListener('click', (e) => {
       if (this.state && this.state.orgListOpen && !(e.target.closest && e.target.closest('[data-orgsearch]'))) this.setState({ orgListOpen: false });
@@ -958,7 +1003,7 @@ class Component extends DCLogic {
   componentDidUpdate(prevProps, prevState) {
     const p = prevState || {}, n = this.state || {};
     const moved = p.screen !== n.screen || p.orgId !== n.orgId || p.actId !== n.actId || (n.screen === 'act' && !n.actId && p.action !== n.action) || String(p.viewIds || '') !== String(n.viewIds || '');
-    if (moved) { try { window.scrollTo(0, 0); } catch (e) {} }
+    if (moved) { try { window.scrollTo(0, 0); } catch (e) {} this.gcPage(); }
     if (moved && !this.popping) {
       const nav = this.navOf(n);
       try { history.pushState({ lookout: nav }, '', this.navHash(nav)); } catch (e) {}
@@ -1230,7 +1275,7 @@ class Component extends DCLogic {
         typeLabel: T[n.type].label, badgeStyle: badge(n.type), shapeStyle: shapeStyle(n.type, 12),
         drive: n.mins ? n.mins + ' min drive' : 'From anywhere',
         savedPressed: String(saved), saveLabel: saved ? 'Remove from my favorites' : 'Save to my favorites', heartFill: saved ? 'currentColor' : 'none',
-        toggleSave: () => { const s = Object.assign({}, st.saved); s[n.id] = !saved; set({ saved: s }); },
+        toggleSave: () => { const s = Object.assign({}, st.saved); s[n.id] = !saved; if (!saved) this.gcEvent('heart/' + n.id, orgOf(n.org).name + ': ' + n.ask); set({ saved: s }); },
         hasHref: !!n.href, noHref: !n.href, linkStyle: 'min-height:44px;padding:0 18px;border:0;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;color:' + T[n.type].on + ';background:' + T[n.type].base,
         hasSite: !!orgOf(n.org).site, noSite: !orgOf(n.org).site, siteHref: orgOf(n.org).site || '',
         actLabel: n.actText, act: () => set({ screen: 'act', action: n.type, done: false }),
@@ -1278,13 +1323,26 @@ class Component extends DCLogic {
       contact: actRow.confirmed,
       btnStyle: 'display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;color:' + T[actRow.type].on + ';background:' + T[actRow.type].base,
       backToOrg: openOrg(actRow.org),
-      save: () => { const x = Object.assign({}, st.saved); x[actRow.id] = !actSaved; set({ saved: x }); }, saveLabel: actSaved ? 'Saved to my favorites' : 'Save to my favorites',
+      save: () => { const x = Object.assign({}, st.saved); x[actRow.id] = !actSaved; if (!actSaved) this.gcEvent('heart/' + actRow.id, actOrg.name + ': ' + actRow.ask); set({ saved: x }); }, saveLabel: actSaved ? 'Saved to my favorites' : 'Save to my favorites',
       others: NEEDS.filter((n) => n.org === actRow.org && n.id !== actRow.id).map((n) => ({ label: T[n.type].label + ' · ' + n.ask, go: openAct(n.id), style: 'min-height:44px;text-align:left;padding:8px 12px;border:0;border-radius:4px;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;color:' + T[n.type].ink + ';background:' + T[n.type].soft }))
     };
     act.hasOthers = act.others.length > 0;
     const orgQuery = (st.orgQ || '').trim().toLowerCase();
     const orgMatches = ORGS.slice().sort((a, b) => a.name.localeCompare(b.name)).filter((o) => !orgQuery || (o.name + ' ' + o.town).toLowerCase().indexOf(orgQuery) >= 0);
     const ogOrg = orgOf(st.orgId || 'mesa') || ORGS[0];
+    if (!this.gcLinks) {
+      const L = {}; const kindOf = { money: 'donate', time: 'volunteer', goods: 'donate-goods', skills: 'skills' };
+      ORGS.forEach((o) => { if (o.site) L[o.site] = [o.id, 'website']; });
+      Object.keys(DONATE).forEach((id) => { if (DONATE[id]) L[DONATE[id]] = [id, 'donate']; });
+      ROWS.forEach((r) => { if (r[16] && !L[r[16]]) L[r[16]] = [r[1], kindOf[r[3]] || 'other']; });
+      this.gcLinks = L;
+    }
+    this.gcCtx = {
+      orgId: st.screen === 'org' ? ogOrg.id : (st.screen === 'act' ? actRow.org : null),
+      title: st.screen === 'org' ? ogOrg.name : st.screen === 'act' ? actOrg.name + ': ' + actRow.ask : ({ home: 'Find a cause', results: 'Ways to help', ratings: 'About Lookout', suggest: 'Suggestions', share: 'My favorites' })[st.screen] || st.screen,
+      nameOf: (id) => (orgOf(id) || {}).name || id,
+      actHref: st.screen === 'act' ? actRow.href : null, actKind: ({ money: 'donate', time: 'volunteer', goods: 'donate-goods', skills: 'skills' })[actRow.type]
+    };
     const ogInfo = ORG_INFO[ogOrg.id] || { desc: '', tag: '', address: '', phone: '', impact: '' };
     const ogRate = RATINGS.filter((r) => r.id === ogOrg.id)[0];
     const og = {
@@ -1332,7 +1390,7 @@ class Component extends DCLogic {
             _gotcha: trap ? trap.value : ''
           })
         }).then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok, d: d }))).then((res) => {
-          if (res.ok) set({ sugSending: false, sugSent: true });
+          if (res.ok) { this.gcEvent('suggestion/' + sugKind, 'Suggestion: ' + kindLabel); set({ sugSending: false, sugSent: true }); }
           else {
             const msg = res.d && res.d.errors && res.d.errors.length ? res.d.errors.map((x) => x.message).join(' ') : '';
             set({ sugSending: false, sugError: 'Sorry, that didn’t send.' + (msg ? ' ' + msg : '') + ' Please try again in a moment.' });
@@ -1396,15 +1454,15 @@ class Component extends DCLogic {
       actGoods: openAct('n1'),
       actMoney: openAct('n20'),
       actSkills: openAct('n21'),
-      act: act, done: !!st.done, notDone: !st.done, markDone: () => set({ done: true }),
-      copy: () => { try { navigator.clipboard.writeText(shareUrl); } catch (e) {} const el = document.getElementById('link'); if (el) { try { el.select(); } catch (e) {} } set({ copied: true }); },
+      act: act, done: !!st.done, notDone: !st.done, markDone: () => { if (!st.done) this.gcEvent('did-this/' + actRow.id, actOrg.name + ': ' + actRow.ask); set({ done: true }); },
+      copy: () => { this.gcEvent('share/copy-link', 'Copied favorites link'); try { navigator.clipboard.writeText(shareUrl).catch(() => {}); } catch (e) {} const el = document.getElementById('link'); if (el) { try { el.select(); } catch (e) {} } set({ copied: true }); },
       shareUrl: shareUrl, shareText: shareText,
       smsHref: 'sms:?&body=' + encodeURIComponent(shareText), mailHref: 'mailto:?subject=' + encodeURIComponent('My favorite ways to help, from Lookout') + '&body=' + encodeURIComponent(shareText),
       sharedView: !!viewIds, ownList: !viewIds,
       listEyebrow: viewIds ? 'Shared with you' : 'My favorites', listTitle: viewIds ? 'Favorites someone shared' : 'My favorites',
       listSub: viewIds ? savedList.length + (savedList.length === 1 ? ' way' : ' ways') + ' to help. Save them to your favorites to keep them.' : savedList.length + (savedList.length === 1 ? ' saved way' : ' saved ways') + ' to help. Your favorites are saved in this browser, no account needed.',
       emptyText: viewIds ? 'These ways to help are no longer listed.' : 'No favorites yet. Tap the heart on any card to save it here.',
-      saveShared: () => { const x = Object.assign({}, st.saved); listIds.forEach((id) => { x[id] = true; }); set({ saved: x, viewIds: undefined }); },
+      saveShared: () => { this.gcEvent('share/saved-shared-list', 'Saved a shared list');  const x = Object.assign({}, st.saved); listIds.forEach((id) => { x[id] = true; }); set({ saved: x, viewIds: undefined }); },
       viewOwn: () => set({ viewIds: undefined }), copyLabel: st.copied ? 'Copied' : 'Copy',
       months: months,
       log: [
