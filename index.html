@@ -41,37 +41,24 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 
 
 <header style="background:rgba(255,255,255,0.7);border-bottom:1px solid rgba(24,48,60,0.14)">
-  <div style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between">
-    <div style="display:flex;align-items:center;gap:12px">
+  <div style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;justify-content:space-between">
+      <button type="button" onClick="{{goHome}}" aria-label="Lookout home" style="display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:0;min-height:48px;cursor:pointer;color:#18303C">
+      <svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 24 L11 12 L16 18 L21 9 L28 24" fill="none" stroke="#18303C" stroke-width="1.4" stroke-linejoin="round"></path><circle cx="21" cy="5" r="2.2" fill="#E89A5B"></circle><path d="M2 27 H28" stroke="#9FB2BC" stroke-width="1"></path></svg><span style="font-family:'Archivo',sans-serif;font-size:26px;font-weight:300;letter-spacing:-0.03em;line-height:1">lookout</span>
+    </button>
       <div style="position:relative" onKeyDown="{{menuKey}}">
         <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" aria-controls="journey-menu" aria-label="{{menuAria}}" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;background:#18303C;color:#FFFFFF;border:0;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          <span>Menu</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{menuChevron}}"></path></svg>
         </button>
         <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
-          <div id="journey-menu" style="position:absolute;top:calc(100% + 8px);left:0;z-index:50;width:300px;max-width:calc(100vw - 32px);box-sizing:border-box;background:#FFFFFF;border:1px solid #C9D6DC;border-radius:8px;box-shadow:0 12px 32px rgba(24,48,60,0.18);padding:10px;display:flex;flex-direction:column;gap:2px">
-            <span style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#4D6370;padding:6px 10px">User journey</span>
+          <div id="journey-menu" style="position:absolute;top:calc(100% + 8px);right:0;z-index:50;width:300px;max-width:calc(100vw - 32px);box-sizing:border-box;background:#FFFFFF;border:1px solid #C9D6DC;border-radius:8px;box-shadow:0 12px 32px rgba(24,48,60,0.18);padding:10px;display:flex;flex-direction:column;gap:2px">
             <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
-              <button type="button" onClick="{{s.go}}" aria-current="{{s.current}}" style="{{s.itemStyle}}"><span style="{{s.numStyle}}">{{s.n}}</span>{{s.label}}</button>
-            </sc-for>
-            <div style="height:1px;background:#DCE6EA;margin:6px 4px"></div>
-            <span style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#4D6370;padding:6px 10px">More</span>
-            <sc-for list="{{extras}}" as="s" hint-placeholder-count="2">
-              <button type="button" onClick="{{s.go}}" aria-current="{{s.current}}" style="{{s.itemStyle}}"><span style="{{s.numStyle}}">{{s.n}}</span>{{s.label}}</button>
+              <button type="button" onClick="{{s.go}}" aria-current="{{s.current}}" style="{{s.itemStyle}}">{{s.label}}</button>
             </sc-for>
           </div>
         </sc-if>
       </div>
-      <button type="button" onClick="{{goHome}}" aria-label="Lookout home" style="display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:0;min-height:48px;cursor:pointer;color:#18303C">
-      <svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 24 L11 12 L16 18 L21 9 L28 24" fill="none" stroke="#18303C" stroke-width="1.4" stroke-linejoin="round"></path><circle cx="21" cy="5" r="2.2" fill="#E89A5B"></circle><path d="M2 27 H28" stroke="#9FB2BC" stroke-width="1"></path></svg><span style="font-family:'Archivo',sans-serif;font-size:26px;font-weight:300;letter-spacing:-0.03em;line-height:1">lookout</span>
-    </button>
-    </div>
-    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px">
-      <button type="button" class="hdr-link" onClick="{{goHome}}" style="min-height:44px;padding:0 14px;background:none;border:0;font-size:15px;font-weight:600;color:#18303C;cursor:pointer">Find a cause</button>
-      <button type="button" class="hdr-link" onClick="{{goRatings}}" style="min-height:44px;padding:0 14px;background:none;border:0;font-size:15px;font-weight:600;color:#18303C;cursor:pointer">About the ratings</button>
-      <button type="button" class="hdr-link" onClick="{{goSuggest}}" style="min-height:44px;padding:0 14px;background:none;border:0;font-size:15px;font-weight:600;color:#18303C;cursor:pointer">Suggestions</button>
-      <button type="button" onClick="{{goShare}}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:#18303C;border:0;border-radius:999px;font-size:15px;font-weight:600;color:#FFFFFF;cursor:pointer">Your list · {{savedCount}}</button>
-    </nav>
   </div>
 </header>
 
@@ -259,13 +246,17 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
       <button type="button" onClick="{{tGoods.toggle}}" aria-pressed="{{tGoods.pressed}}" style="{{tGoods.pill}}"><span style="{{tGoods.shape}}"></span>Goods</button>
       <button type="button" onClick="{{tSkills.toggle}}" aria-pressed="{{tSkills.pressed}}" style="{{tSkills.pill}}"><span style="{{tSkills.shape}}"></span>Skills</button>
     </div>
-    <span aria-hidden="true" style="width:1px;align-self:stretch;background:#DCE6EA"></span>
+    <button type="button" onClick="{{toggleAdv}}" aria-expanded="{{advExpanded}}" aria-controls="adv-filters" style="margin-inline-start:auto;min-height:44px;padding:0 16px;background:#F4F7F8;border:1px solid #C9D6DC;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;color:#18303C;display:inline-flex;align-items:center;gap:8px">{{advLabel}}<span aria-hidden="true" style="font-size:12px">{{advCaret}}</span></button>
+    <sc-if value="{{advOpen}}" hint-placeholder-val="{{false}}">
+    <div id="adv-filters" style="flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:12px;border-top:1px solid #DCE6EA">
     <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4D6370;min-width:0">Where<select value="{{whereSel}}" onChange="{{pickWhere}}" style="{{sel.whereSel}}"><option value="any">Anywhere</option><option value="d15">Within 15 min of Golden</option><option value="d30">Within 30 min</option><option value="d45">Within 45 min</option><option value="Denver">In Denver</option><option value="Aurora">In Aurora</option><option value="Boulder">In Boulder</option><option value="Lafayette">In Lafayette</option><option value="Louisville">In Louisville</option></select></label>
     <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4D6370;min-width:0">When<select value="{{whenSel}}" onChange="{{pickWhen}}" style="{{sel.whenSel}}"><option value="Any">Any time</option><option value="Weekdays">Weekdays</option><option value="Evenings">Evenings</option><option value="Weekends">Weekends</option></select></label>
     <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4D6370;min-width:0">How often<select value="{{oftenSel}}" onChange="{{pickOften}}" style="{{sel.oftenSel}}"><option value="Any">Any</option><option value="One-time">One-time</option><option value="Weekly">Weekly</option><option value="Monthly">Monthly</option><option value="Seasonal">Seasonal</option></select></label>
     <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4D6370;min-width:0">Who<select value="{{whoSel}}" onChange="{{pickWho}}" style="{{sel.whoSel}}"><option value="Any">Anyone</option><option value="Solo">Just me</option><option value="Small group (2–4)">Small group (2–4)</option><option value="Large group (5+)">Large group (5+)</option></select></label>
     <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4D6370;min-width:0">Sort<select value="{{sortSel}}" onChange="{{pickSort}}" style="{{sel.sortSel}}"><option value="Soonest">Soonest</option><option value="Closest">Closest</option><option value="Most urgent">Most urgent</option></select></label>
-    <button type="button" onClick="{{clearFilters}}" style="margin-left:auto;min-height:44px;padding:0 12px;background:none;border:0;cursor:pointer;font-size:14px;color:#18303C;font-weight:600;text-decoration:underline;text-underline-offset:3px">Clear all filters</button>
+    <button type="button" onClick="{{clearFilters}}" style="margin-inline-start:auto;min-height:44px;padding:0 12px;background:none;border:0;cursor:pointer;font-size:14px;color:#18303C;font-weight:600;text-decoration:underline;text-underline-offset:3px">Clear all filters</button>
+    </div>
+    </sc-if>
   </div>
   <p style="margin:0;font-size:14px;color:#4D6370">{{filterNote}}</p>
 
@@ -275,11 +266,11 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span style="{{n.badgeStyle}}"><span style="{{n.shapeStyle}}"></span>{{n.typeLabel}}</span>
             <span style="font-size:13px;color:#4D6370">{{n.cadence}}</span>
-            <button type="button" onClick="{{n.toggleSave}}" aria-pressed="{{n.savedPressed}}" aria-label="{{n.saveLabel}}" style="margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1.5px solid #C9D6DC;background:#FFFFFF;color:#9B1C12;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{n.heartFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
+            <button type="button" onClick="{{n.toggleSave}}" aria-pressed="{{n.savedPressed}}" aria-label="{{n.saveLabel}}" style="margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1.5px solid #C9D6DC;background:#FFFFFF;color:#9B1C12;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{n.heartFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></button>
           </div>
           <div style="display:flex;flex-direction:column;gap:2px">
-            <h3 style="margin:0;font-size:19px;line-height:1.3;font-weight:700">{{n.ask}}</h3>
-            <button type="button" onClick="{{n.openOrg}}" style="align-self:flex-start;min-height:36px;padding:0;background:none;border:0;cursor:pointer;font-size:15px;text-align:left;color:#18303C;font-weight:600;text-decoration:underline;text-underline-offset:3px">{{n.org}}</button>
+            <h3 style="margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.01em"><button type="button" onClick="{{n.openOrg}}" style="min-height:36px;padding:0;background:none;border:0;cursor:pointer;font:inherit;text-align:left;color:#18303C;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px">{{n.org}}</button></h3>
+            <p style="margin:0;font-size:16px;line-height:1.4;color:#2F4753">{{n.ask}}</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#18303C">
             <span style="display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D6370" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>{{n.place}}</span>
@@ -305,6 +296,23 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 <!-- ============ 5 · ORGANIZATION PAGE ============ -->
 <sc-if value="{{isOrgTF}}" hint-placeholder-val="{{false}}">
 <main style="max-width:1240px;margin:0 auto;padding:28px 24px 72px;display:flex;flex-direction:column;gap:24px">
+  <div data-orgsearch="1" role="search" aria-label="Find an organization" style="position:relative;max-width:620px;display:flex;flex-direction:column;gap:6px">
+    <label for="org-q" style="font-size:14px;font-weight:600;color:#2F4753">Find an organization</label>
+    <div style="display:flex;gap:8px">
+      <input id="org-q" type="search" value="{{orgQ}}" onChange="{{orgType}}" onKeyDown="{{orgKey}}" placeholder="{{orgPlaceholder}}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="{{orgExpanded}}" aria-controls="org-list" style="flex:1;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid #9FB2BC;border-radius:6px;font-size:16px;color:#18303C;background:#FFFFFF">
+      <button type="button" onClick="{{orgToggle}}" aria-expanded="{{orgExpanded}}" aria-controls="org-list" style="flex:none;min-height:48px;padding:0 16px;background:#FFFFFF;border:1.5px solid #9FB2BC;border-radius:6px;font-size:15px;font-weight:600;color:#18303C;cursor:pointer;display:inline-flex;align-items:center;gap:8px">All<span aria-hidden="true" style="font-size:12px">{{orgCaret}}</span></button>
+    </div>
+    <sc-if value="{{orgListOpen}}" hint-placeholder-val="{{false}}">
+    <ul id="org-list" role="listbox" aria-label="Organizations" style="position:absolute;top:100%;left:0;right:0;z-index:40;margin:6px 0 0;padding:6px;list-style:none;max-height:340px;overflow-y:auto;background:#FFFFFF;border:1px solid #C9D6DC;border-radius:8px;box-shadow:0 12px 32px rgba(24,48,60,0.18)">
+      <sc-for list="{{orgOptions}}" as="o" hint-placeholder-count="6">
+        <li role="option" aria-selected="{{o.current}}"><button type="button" onClick="{{o.go}}" style="{{o.style}}"><span style="font-weight:600">{{o.name}}</span><span style="font-size:13px;color:#4D6370">{{o.town}}</span></button></li>
+      </sc-for>
+      <sc-if value="{{orgNoMatch}}" hint-placeholder-val="{{false}}">
+        <li style="padding:12px;font-size:15px;color:#4D6370">No organizations match “{{orgQ}}”.</li>
+      </sc-if>
+    </ul>
+    </sc-if>
+  </div>
   <nav aria-label="Breadcrumb" style="display:flex;gap:8px;align-items:center;font-size:15px;flex-wrap:wrap">
     <button type="button" onClick="{{goResults}}" style="min-height:44px;padding:0;background:none;border:0;color:#18303C;font-size:15px;font-weight:600;cursor:pointer">← Ways to help</button>
     <span style="color:#4D6370">/</span>
@@ -348,7 +356,7 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px">
       <h2 id="h-ratings" style="margin:0;font-family:'Archivo',sans-serif;font-size:26px;letter-spacing:-0.02em;font-weight:300">Independent ratings</h2>
       <span style="font-size:13px;color:#4D6370">Checked Nov 2026</span>
-      <button type="button" onClick="{{goRatings}}" style="background:none;border:0;padding:0;min-height:44px;font-size:15px;cursor:pointer;color:#18303C;font-weight:600;text-decoration:underline;text-underline-offset:3px">What these ratings mean</button>
+      <button type="button" onClick="{{goRatingsSection}}" style="background:none;border:0;padding:0;min-height:44px;font-size:15px;cursor:pointer;color:#18303C;font-weight:600;text-decoration:underline;text-underline-offset:3px">What these ratings mean</button>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
       <article style="background:#FFFFFF;border:1px solid #C9D6DC;border-radius:4px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0">
@@ -480,6 +488,23 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 <!-- ============ ORGANIZATION PAGE (every other org) ============ -->
 <sc-if value="{{isOrgGen}}" hint-placeholder-val="{{false}}">
 <main style="max-width:1240px;margin:0 auto;padding:28px 24px 72px;display:flex;flex-direction:column;gap:24px">
+  <div data-orgsearch="1" role="search" aria-label="Find an organization" style="position:relative;max-width:620px;display:flex;flex-direction:column;gap:6px">
+    <label for="org-q" style="font-size:14px;font-weight:600;color:#2F4753">Find an organization</label>
+    <div style="display:flex;gap:8px">
+      <input id="org-q" type="search" value="{{orgQ}}" onChange="{{orgType}}" onKeyDown="{{orgKey}}" placeholder="{{orgPlaceholder}}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="{{orgExpanded}}" aria-controls="org-list" style="flex:1;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid #9FB2BC;border-radius:6px;font-size:16px;color:#18303C;background:#FFFFFF">
+      <button type="button" onClick="{{orgToggle}}" aria-expanded="{{orgExpanded}}" aria-controls="org-list" style="flex:none;min-height:48px;padding:0 16px;background:#FFFFFF;border:1.5px solid #9FB2BC;border-radius:6px;font-size:15px;font-weight:600;color:#18303C;cursor:pointer;display:inline-flex;align-items:center;gap:8px">All<span aria-hidden="true" style="font-size:12px">{{orgCaret}}</span></button>
+    </div>
+    <sc-if value="{{orgListOpen}}" hint-placeholder-val="{{false}}">
+    <ul id="org-list" role="listbox" aria-label="Organizations" style="position:absolute;top:100%;left:0;right:0;z-index:40;margin:6px 0 0;padding:6px;list-style:none;max-height:340px;overflow-y:auto;background:#FFFFFF;border:1px solid #C9D6DC;border-radius:8px;box-shadow:0 12px 32px rgba(24,48,60,0.18)">
+      <sc-for list="{{orgOptions}}" as="o" hint-placeholder-count="6">
+        <li role="option" aria-selected="{{o.current}}"><button type="button" onClick="{{o.go}}" style="{{o.style}}"><span style="font-weight:600">{{o.name}}</span><span style="font-size:13px;color:#4D6370">{{o.town}}</span></button></li>
+      </sc-for>
+      <sc-if value="{{orgNoMatch}}" hint-placeholder-val="{{false}}">
+        <li style="padding:12px;font-size:15px;color:#4D6370">No organizations match “{{orgQ}}”.</li>
+      </sc-if>
+    </ul>
+    </sc-if>
+  </div>
   <nav aria-label="Breadcrumb" style="display:flex;gap:8px;align-items:center;font-size:15px;flex-wrap:wrap">
     <button type="button" onClick="{{goResults}}" style="min-height:44px;padding:0;background:none;border:0;color:#18303C;font-size:15px;font-weight:600;cursor:pointer">← Ways to help</button>
     <span style="color:#4D6370">/</span>
@@ -516,7 +541,7 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px">
       <h2 id="h-og-ratings" style="margin:0;font-family:'Archivo',sans-serif;font-size:26px;letter-spacing:-0.02em;font-weight:300">Independent ratings</h2>
       <span style="font-size:13px;color:#4D6370">Checked Nov 2026</span>
-      <button type="button" onClick="{{goRatings}}" style="background:none;border:0;padding:0;min-height:44px;font-size:15px;cursor:pointer;color:#18303C;font-weight:600;text-decoration:underline;text-underline-offset:3px">What these ratings mean</button>
+      <button type="button" onClick="{{goRatingsSection}}" style="background:none;border:0;padding:0;min-height:44px;font-size:15px;cursor:pointer;color:#18303C;font-weight:600;text-decoration:underline;text-underline-offset:3px">What these ratings mean</button>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
       <article style="background:#FFFFFF;border:1px solid #C9D6DC;border-radius:4px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0">
@@ -556,7 +581,7 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
     <button type="button" onClick="{{act.backToOrg}}" style="align-self:flex-start;min-height:44px;padding:0;background:none;border:0;color:#18303C;font-size:15px;font-weight:600;cursor:pointer">← About {{act.orgName}}</button>
     <span style="{{act.badgeStyle}}"><span style="{{act.shapeStyle}}"></span>{{act.typeLabel}} · {{act.orgName}}</span>
     <h1 style="margin:0;font-family:'Archivo',sans-serif;font-size:36px;line-height:1.1;letter-spacing:-0.01em;font-weight:300">{{act.title}}</h1>
-    <p style="margin:0;font-size:17px;color:#4D6370">{{act.where}}</p>
+    <h2 style="margin:0;font-family:'Archivo',sans-serif;font-size:20px;font-weight:500">Things to know</h2>
     <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
       <sc-for list="{{act.steps}}" as="s" hint-placeholder-count="3">
         <li style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:4px;background:#F1F5F6">
@@ -579,13 +604,13 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
     <div style="background:#18303C;color:#FFFFFF;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:14px">
       <sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
         <h2 style="margin:0;font-family:'Archivo',sans-serif;font-size:24px;font-weight:500">Did you do it?</h2>
-        <p style="margin:0;font-size:15px;line-height:1.5;color:#C9D6DC">Tap once you've signed up, dropped off or given. It goes in your private giving log and tells {{act.orgName}} their page is working.</p>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#C9D6DC">Tap once you've signed up, dropped off or given. It goes in your private giving log, saved in this browser.</p>
         <button type="button" onClick="{{markDone}}" style="min-height:52px;padding:0 20px;background:#FFFFFF;color:#18303C;border:0;border-radius:4px;font-size:17px;font-weight:700;cursor:pointer">I did this</button>
         <button type="button" onClick="{{act.save}}" style="min-height:48px;padding:0 20px;background:transparent;color:#FFFFFF;border:1.5px solid #4D6370;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer">{{act.saveLabel}}</button>
       </sc-if>
       <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
         <h2 style="margin:0;font-family:'Archivo',sans-serif;font-size:24px;font-weight:500">Logged. Thank you.</h2>
-        <p style="margin:0;font-size:15px;line-height:1.5;color:#C9D6DC">Added to your 2026 giving log. {{act.orgName}} will see one more "I did this" in their monthly note.</p>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#C9D6DC">Added to your 2026 giving log in this browser.</p>
         <button type="button" onClick="{{goShare}}" style="min-height:52px;padding:0 20px;background:#FFFFFF;color:#18303C;border:0;border-radius:4px;font-size:17px;font-weight:700;cursor:pointer">Invite family to join</button>
       </sc-if>
     </div>
@@ -604,10 +629,16 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 <main style="max-width:1240px;margin:0 auto;padding:32px 24px 72px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
   <section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
     <div>
-      <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#18303C;letter-spacing:0.04em;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500">5 · Save and share</p>
-      <h1 style="margin:0;font-family:'Archivo',sans-serif;font-size:36px;letter-spacing:-0.01em;font-weight:300">Our holiday plan</h1>
-      <p style="margin:8px 0 0;font-size:16px;color:#4D6370">{{savedCount}} saved needs. Heart more from any card.</p>
+      <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#18303C;letter-spacing:0.04em;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500">{{listEyebrow}}</p>
+      <h1 style="margin:0;font-family:'Archivo',sans-serif;font-size:36px;letter-spacing:-0.01em;font-weight:300">{{listTitle}}</h1>
+      <p style="margin:8px 0 0;font-size:16px;color:#4D6370">{{listSub}}</p>
     </div>
+    <sc-if value="{{sharedView}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-radius:4px;background:#F8DCC4">
+      <button type="button" onClick="{{saveShared}}" style="min-height:44px;padding:0 16px;background:#18303C;color:#FFFFFF;border:0;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer">Save these to my favorites</button>
+      <button type="button" onClick="{{viewOwn}}" style="min-height:44px;padding:0 12px;background:none;border:0;color:#18303C;font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px">See my favorites</button>
+    </div>
+    </sc-if>
     <sc-for list="{{savedList}}" as="n" hint-placeholder-count="3">
       <article style="background:#FFFFFF;border:1px solid #C9D6DC;border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
         <span style="{{n.badgeStyle}}"><span style="{{n.shapeStyle}}"></span>{{n.typeLabel}}</span>
@@ -615,12 +646,11 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
           <span style="font-size:17px;font-weight:700">{{n.ask}}</span>
           <span style="font-size:14px;color:#4D6370">{{n.org}} · {{n.cadence}}</span>
         </div>
-        <span style="font-size:14px;color:#4D6370">{{n.vote}}</span>
-        <button type="button" onClick="{{n.toggleSave}}" style="min-height:44px;padding:0 12px;background:none;border:1px solid #C9D6DC;border-radius:4px;font-size:14px;font-weight:600;color:#18303C;cursor:pointer">Remove</button>
+        <sc-if value="{{ownList}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{n.toggleSave}}" style="min-height:44px;padding:0 12px;background:none;border:1px solid #C9D6DC;border-radius:4px;font-size:14px;font-weight:600;color:#18303C;cursor:pointer">Remove</button></sc-if>
       </article>
     </sc-for>
     <sc-if value="{{noSaved}}" hint-placeholder-val="{{false}}">
-      <div style="padding:24px;border-radius:14px;background:#FFFFFF;border:1px dashed #C9D6DC;font-size:16px">Your shortlist is empty. <button type="button" onClick="{{goResults}}" style="min-height:44px;padding:0 6px;background:none;border:0;color:#18303C;font-size:16px;font-weight:700;cursor:pointer">Browse needs</button></div>
+      <div style="padding:24px;border-radius:14px;background:#FFFFFF;border:1px dashed #C9D6DC;font-size:16px">{{emptyText}} <button type="button" onClick="{{goResults}}" style="min-height:44px;padding:0 6px;background:none;border:0;color:#18303C;font-size:16px;font-weight:700;cursor:pointer">Browse needs</button></div>
     </sc-if>
   </section>
 
@@ -629,20 +659,18 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
       <h2 style="margin:0;font-family:'Archivo',sans-serif;font-size:22px;font-weight:500">Send it to your circle</h2>
       <label for="link" style="font-size:13px;font-weight:600;color:#4D6370">Share link</label>
       <div style="display:flex;gap:8px">
-        <input id="link" readonly value="everywaytohelp.org/s/holiday-7Q2" style="flex:1;min-width:0;min-height:44px;border:1.5px solid #9FB2BC;border-radius:4px;padding:0 12px;font-size:15px;color:#18303C;background:#F1F5F6">
+        <input id="link" readonly value="{{shareUrl}}" style="flex:1;min-width:0;min-height:44px;border:1.5px solid #9FB2BC;border-radius:4px;padding:0 12px;font-size:15px;color:#18303C;background:#F1F5F6">
         <button type="button" onClick="{{copy}}" style="min-height:44px;padding:0 16px;background:#18303C;color:#FFFFFF;border:0;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer">{{copyLabel}}</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <button type="button" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#E6EEF1;border:0;border-radius:4px;font-size:15px;font-weight:600;color:#18303C;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Group text</button>
-        <button type="button" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#E6EEF1;border:0;border-radius:4px;font-size:15px;font-weight:600;color:#18303C;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Email</button>
+        <a href="{{smsHref}}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#E6EEF1;border:0;border-radius:4px;font-size:15px;font-weight:600;color:#18303C;cursor:pointer;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Group text</a>
+        <a href="{{mailHref}}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#E6EEF1;border:0;border-radius:4px;font-size:15px;font-weight:600;color:#18303C;cursor:pointer;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Email</a>
       </div>
-      <p style="margin:0;font-size:14px;color:#4D6370">Anyone with the link can see the list and vote on it. Nobody has to sign up.</p>
+      <p style="margin:0;font-size:14px;color:#4D6370">Anyone with the link can see your favorites and save them to their own. Nobody has to sign up.</p>
     </div>
-    <div style="background:#E9EFF1;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:10px">
-      <span style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#4D6370;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500">Preview · group text</span>
-      <div style="align-self:flex-end;max-width:300px;background:#18303C;color:#FFFFFF;border-radius:18px 18px 4px 18px;padding:12px 14px;font-size:15px;line-height:1.45">Holiday giving ideas for us this year — 3 picks, all near Golden. Vote on the ones you're in for: everywaytohelp.org/s/holiday-7Q2</div>
-      <div style="align-self:flex-start;max-width:300px;background:#FFFFFF;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:15px;line-height:1.45">In for the gift wrapping night. Can I bring a friend?</div>
-      <div style="align-self:flex-start;max-width:300px;background:#FFFFFF;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:14px;color:#4D6370">Needs list shows: groups up to 20 · no experience needed</div>
+    <div style="background:#FFFFFF;border:1px solid #C9D6DC;border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#4D6370;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500">Message preview</span>
+      <div style="padding:12px 14px;border-radius:14px;background:#EEF3F5;font-size:15px;line-height:1.45;white-space:pre-line">{{shareText}}</div>
     </div>
   </aside>
 </main>
@@ -651,10 +679,25 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 <!-- ============ RATINGS ============ -->
 <sc-if value="{{isRatings}}" hint-placeholder-val="{{false}}">
 <main style="max-width:1240px;margin:0 auto;padding:32px 24px 72px;display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <p style="margin:0;font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace">About Lookout</p>
+    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-size:44px;letter-spacing:-0.02em;font-weight:300;line-height:1.05">Our mission</h1>
+    <p style="margin:0;font-size:18px;line-height:1.55;color:#2B414D">Lookout’s goal is to make it easier for locals to connect with organizations doing great work in their communities, and to make a positive impact close to home. We had to start somewhere, so the list is small for now, and it will grow with your suggestions.</p>
+  </div>
+
+  <section aria-labelledby="h-data" style="background:#FFFFFF;border:1px solid #C9D6DC;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:10px;max-width:900px">
+    <h2 id="h-data" style="margin:0;font-family:'Archivo',sans-serif;font-size:26px;font-weight:400">Where our information comes from</h2>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5;color:#2B414D">
+      <li><strong>The organization’s own website first.</strong> Every way to help links straight back to it.</li>
+      <li><strong>Public charity evaluators,</strong> like Charity Navigator, for ratings.</li>
+      <li><strong>Giving sites like Colorado Gives,</strong> where they add something useful.</li>
+    </ul>
+    <p style="margin:0;font-size:16px;line-height:1.5;color:#2B414D">We’re not trying to duplicate any of these. We bring them together so it’s easier to find what matters in one place.</p>
+  </section>
+
   <div style="display:flex;flex-direction:column;gap:10px;max-width:760px">
-    <p style="margin:0;font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;font-family:'IBM Plex Mono',ui-monospace,monospace">About the ratings</p>
-    <h1 style="margin:0;font-family:'Archivo',sans-serif;font-size:44px;letter-spacing:-0.02em;font-weight:300;line-height:1.05">How to read the ratings</h1>
-    <p style="margin:0;font-size:18px;line-height:1.5;color:#2B414D">Lookout shows what three independent U.S. charity evaluators say about each organization. Ratings are context, not a cutoff: most local nonprofits are never reviewed by CharityWatch, so “Not rated” isn’t a red flag.</p>
+    <h2 id="h-ratings" style="margin:0;font-family:'Archivo',sans-serif;font-size:32px;letter-spacing:-0.01em;font-weight:300;line-height:1.1">How to read the ratings</h2>
+    <p style="margin:0;font-size:17px;line-height:1.5;color:#2B414D">Lookout shows what three independent U.S. charity evaluators say about each organization. Ratings are context, not a cutoff: most local nonprofits are never reviewed by CharityWatch, so “Not rated” isn’t a red flag.</p>
   </div>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;max-width:900px">
@@ -873,12 +916,15 @@ class Component extends DCLogic {
     const nav = { screen: s.screen || 'home' };
     if (nav.screen === 'org') nav.orgId = s.orgId || 'mesa';
     if (nav.screen === 'act') { if (s.actId) nav.actId = s.actId; else nav.action = s.action || 'goods'; }
+    if (nav.screen === 'share' && s.viewIds && s.viewIds.length) nav.viewIds = s.viewIds.slice();
     return nav;
   }
   navHash(nav) {
     if (nav.screen === 'home') return location.pathname + location.search;
     if (nav.screen === 'org') return '#/org/' + nav.orgId;
     if (nav.screen === 'act') return nav.actId ? '#/act/' + nav.actId : '#/act/type/' + nav.action;
+    if (nav.screen === 'share' && nav.viewIds) return '#/list/' + nav.viewIds.join(',');
+    if (nav.screen === 'ratings') return '#/about';
     return '#/' + nav.screen;
   }
   navFromHash() {
@@ -888,17 +934,22 @@ class Component extends DCLogic {
     if (p[0] === 'org' && p[1]) return { screen: 'org', orgId: p[1] };
     if (p[0] === 'act' && p[1] === 'type' && p[2]) return { screen: 'act', action: p[2], actId: undefined };
     if (p[0] === 'act' && p[1]) return { screen: 'act', actId: p[1] };
+    if (p[0] === 'list') return { screen: 'share', viewIds: (p[1] || '').split(',').filter(Boolean) };
+    if (p[0] === 'about') return { screen: 'ratings' };
     if (['results', 'ratings', 'share', 'suggest'].indexOf(p[0]) >= 0) return { screen: p[0] };
     return null;
   }
   applyNav(nav) {
     this.popping = true;
-    try { this.setState(Object.assign({ orgId: undefined, actId: undefined, menuOpen: false, done: false }, nav)); } finally { this.popping = false; }
+    try { this.setState(Object.assign({ orgId: undefined, actId: undefined, viewIds: undefined, menuOpen: false, orgListOpen: false, done: false }, nav)); } finally { this.popping = false; }
   }
   componentDidMount() {
     const start = this.navFromHash();
     if (start) this.applyNav(start);
     try { history.replaceState({ lookout: this.navOf(this.state) }, '', location.href); } catch (e) {}
+    document.addEventListener('click', (e) => {
+      if (this.state && this.state.orgListOpen && !(e.target.closest && e.target.closest('[data-orgsearch]'))) this.setState({ orgListOpen: false });
+    });
     window.addEventListener('popstate', (e) => {
       const nav = e.state && e.state.lookout ? e.state.lookout : (this.navFromHash() || (location.hash ? null : { screen: 'home' }));
       if (nav) this.applyNav(nav);
@@ -906,7 +957,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate(prevProps, prevState) {
     const p = prevState || {}, n = this.state || {};
-    const moved = p.screen !== n.screen || p.orgId !== n.orgId || p.actId !== n.actId || (n.screen === 'act' && !n.actId && p.action !== n.action);
+    const moved = p.screen !== n.screen || p.orgId !== n.orgId || p.actId !== n.actId || (n.screen === 'act' && !n.actId && p.action !== n.action) || String(p.viewIds || '') !== String(n.viewIds || '');
     if (moved) { try { window.scrollTo(0, 0); } catch (e) {} }
     if (moved && !this.popping) {
       const nav = this.navOf(n);
@@ -921,8 +972,8 @@ class Component extends DCLogic {
       action: 'goods', done: false, copied: false, digest: 'Monthly'
     }, this.state || {});
     const set = (o) => this.setState(o);
-    const go = (screen) => () => set({ screen: screen, menuOpen: false });
-    const openOrg = (id) => () => set({ screen: 'org', orgId: id, menuOpen: false });
+    const go = (screen) => () => set({ screen: screen, menuOpen: false, viewIds: undefined, orgListOpen: false });
+    const openOrg = (id) => () => set({ screen: 'org', orgId: id, menuOpen: false, orgListOpen: false });
     const openAct = (id) => () => set({ screen: 'act', actId: id, done: false, menuOpen: false });
 
     const T = {
@@ -946,22 +997,20 @@ class Component extends DCLogic {
     const single = (key, labels) => labels.map((label) => ({ label: label, pressed: String(st[key] === label), style: chipStyle(st[key] === label), pick: () => { const o = {}; o[key] = label; set(o); } }));
     const multi = (labels) => labels.map((label) => ({ label: label, pressed: String(!!st.chips[label]), style: chipStyle(!!st.chips[label]), pick: () => { const c = Object.assign({}, st.chips); c[label] = !c[label]; set({ chips: c }); } }));
 
-    const stepDefs = [[1, 'Causes & ways', 'home'], [2, 'Place & needs', 'results'], [3, 'Organization', 'org'], [4, 'Act', 'act'], [5, 'Save & share', 'share']];
-    const extraDefs = [['i', 'About the ratings', 'ratings'], ['?', 'Suggestions', 'suggest']];
+    const favCount = Object.keys(st.saved || {}).filter((k) => st.saved[k]).length;
+    const navDefs = [['Find a cause', 'home', ['home', 'results', 'act']], ['Explore organizations', 'org', ['org']], ['My favorites' + (favCount ? ' · ' + favCount : ''), 'share', ['share']], ['About Lookout', 'ratings', ['ratings']], ['Suggestions', 'suggest', ['suggest']]];
     const menuItem = (d) => {
-      const on = st.screen === d[2];
+      const on = d[2].indexOf(st.screen) >= 0;
       return {
-        n: d[0], label: d[1], go: go(d[2]), current: on ? 'page' : 'false',
-        itemStyle: 'display:flex;align-items:center;gap:12px;min-height:44px;width:100%;padding:0 10px;border:0;border-radius:6px;cursor:pointer;text-align:left;font-size:15px;font-weight:' + (on ? '700' : '500') + ';color:#18303C;background:' + (on ? '#F8DCC4' : 'transparent'),
-        numStyle: 'display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:999px;font-size:13px;font-weight:600;color:' + (on ? '#FFFFFF' : '#18303C') + ';background:' + (on ? '#18303C' : '#E6EEF1')
+        label: d[0], go: go(d[1]), current: on ? 'page' : 'false',
+        itemStyle: 'display:flex;align-items:center;gap:12px;min-height:44px;width:100%;padding:0 12px;border:0;border-radius:6px;cursor:pointer;text-align:left;font-size:15px;font-weight:' + (on ? '700' : '500') + ';color:#18303C;background:' + (on ? '#F8DCC4' : 'transparent')
       };
     };
-    const steps = stepDefs.map(menuItem);
-    const extras = extraDefs.map(menuItem);
-    const curStep = stepDefs.filter((x) => x[2] === st.screen)[0];
-    const curExtra = extraDefs.filter((x) => x[2] === st.screen)[0];
-    const menuLabel = curStep ? 'Step ' + curStep[0] + ' of ' + stepDefs.length + ' · ' + curStep[1] : (curExtra ? curExtra[1] : 'Menu');
-    const menuShort = curStep ? curStep[0] + ' / ' + stepDefs.length : (curExtra ? curExtra[1] : 'Menu');
+    const steps = navDefs.map(menuItem);
+    const extras = [];
+    const curNav = navDefs.filter((d) => d[2].indexOf(st.screen) >= 0)[0];
+    const menuLabel = curNav ? curNav[0] : 'Menu';
+    const menuShort = menuLabel;
     const ORG_INFO = {"cch": {"desc": "Integrated housing, health care (including Stout Street Health Center) and support services to prevent and end homelessness.", "tag": "Founded 1984", "address": "2111 Champa St., Denver", "phone": "", "impact": "Serves 20,000+ people a year, with about 1,030 staff."}, "drm": {"desc": "Faith-based emergency shelter, addiction recovery (the New Life Program), transitional housing, and food, clothing and furniture for people in need.", "tag": "Founded 1892 · Christian", "address": "6100 Smith Rd., Denver", "phone": "303.297.1815", "impact": "Served 11,589 people and 1.24 million meals in 2024."}, "urbanpeak": {"desc": "Help for young people ages 15 to 24 experiencing homelessness: street outreach, a drop-in center, overnight shelter, housing and the Peak Thrift social enterprise.", "tag": "Founded 1988", "address": "1630 S. Acoma St., Denver", "phone": "303.974.2950", "impact": "The only Denver nonprofit offering the full range of services for homeless youth."}, "sfc": {"desc": "A day shelter and “transformation hub” for adults experiencing homelessness: outreach, daytime shelter, housing, employment and health care.", "tag": "Founded 1983 · Episcopal roots", "address": "2323 Curtis St., Denver", "phone": "720.510.3007", "impact": "About 500 guests a day, supported by 300+ volunteers a year."}, "joshua": {"desc": "Long-term transitional housing for families experiencing homelessness, with family advocates, financial classes, therapy access, and education and job help.", "tag": "Founded 2001 · Christian", "address": "2330 W. Mulberry Pl., Denver", "phone": "", "impact": "Room for 30 families at a time. Its parent, Mile High Ministries, also runs Clara Brown Commons housing."}, "ccd": {"desc": "The charitable arm of the Archdiocese of Denver: shelters (including Samaritan House), early childhood, family and senior services, and affordable housing.", "tag": "Founded 1928 · Catholic", "address": "", "phone": "", "impact": "About 770 staff serving the Denver metro and northern Colorado."}, "mhuw": {"desc": "School readiness, youth success and adult self-sufficiency. Funds and convenes local nonprofits and runs the 2-1-1 help line.", "tag": "Founded 1887", "address": "", "phone": "", "impact": "The first United Way in the U.S., with 40,000+ donors, 800 businesses and 100 nonprofit partners."}, "efaa": {"desc": "Basic needs and financial stability in Boulder: food, financial assistance, and emergency and transitional housing.", "tag": "Founded 1962", "address": "1575 Yarmouth Ave., Boulder", "phone": "303-442-3042", "impact": "Coordinates a network of human-service groups, schools, congregations and police."}, "carmen": {"desc": "A family resource center for East Boulder County: food bank, financial help, case management and a thrift store.", "tag": "Founded 1978", "address": "655 Aspen Ridge Dr., Lafayette", "phone": "303-665-4342", "impact": "The only full family-services center in East Boulder County."}, "weecycle": {"desc": "Recycles essential baby gear and matches it to Colorado families in need through partner agencies, and hands out diapers, wipes, formula and baby food at Mobile Baby Essentials events.", "tag": "Founded 2008", "address": "", "phone": "720.319.7792", "impact": "Served 146,867 infants and toddlers in 2024 (some more than once)."}, "ctk": {"desc": "Free new and quality used school clothing for students ages 3 to 21 from low-income or in-crisis families, chosen in a boutique-style store.", "tag": "Founded 2008", "address": "2890 S. Colorado Blvd., Unit M-3, Denver", "phone": "720-379-4630", "impact": "Gave its 100,000th school wardrobe in 2023 and serves the 11-county Denver metro."}, "voa": {"desc": "Meals on Wheels and senior dining centers, plus shelters, veterans and family programs.", "tag": "Founded 1896 · Christian roots", "address": "", "phone": "", "impact": "Served 106,702 people in 2023, with Meals on Wheels in 8 counties."}, "sss": {"desc": "Day shelter, meals, case management and housing help for low-income and homeless adults 60 and older.", "tag": "Founded 1976", "address": "846 E. 18th Ave., Denver", "phone": "303-832-1622", "impact": "Denver’s only day center for seniors, at 18th and Emerson since 1995."}, "alh": {"desc": "A neighbor-to-neighbor volunteer network that helps older adults stay in their homes, with rides, chores, yard work and friendly visits.", "tag": "Nonprofit since 2008", "address": "", "phone": "", "impact": "Volunteer-powered. Service Saturdays send groups to 100+ homes at a time."}, "dsf": {"desc": "College advising and need-based scholarships for Denver Public Schools graduates.", "tag": "Founded 2006", "address": "", "phone": "", "impact": "Runs Future Centers inside DPS high schools."}, "uplift": {"desc": "Full-time Teacher/Mentors who stay with urban students from elementary school through college and career.", "tag": "Founded 1982", "address": "", "phone": "303.830.6615", "impact": "Long-term, relationship-based mentoring in Denver and Aurora schools."}, "ihdf": {"desc": "Long-term support for students from low-income communities, from elementary school through college.", "tag": "Founded 1992", "address": "", "phone": "303-444-3636", "impact": "560 Dreamer Scholars in 2022, at learning centers across Boulder County."}, "fbr": {"desc": "The regional Feeding America food bank, supplying partner pantries and programs in northern Colorado and all of Wyoming.", "tag": "Founded 1978", "address": "10700 E. 45th Ave., Denver", "phone": "", "impact": "94 million pounds of food and 417,317 people served in 2023, through 800+ partners."}, "cfs": {"desc": "The food bank for Boulder and Broomfield counties, distributing directly and through partner agencies.", "tag": "Founded 1981", "address": "650 S. Taylor Ave., Louisville", "phone": "(303) 652-3663", "impact": "Says each $1 provides $5 of groceries."}, "wdw": {"desc": "Recovers surplus food from the food industry and delivers it to 100+ hunger-relief groups, and runs free Mobile Food Markets.", "tag": "Founded 2009", "address": "", "phone": "", "impact": "About 23 million servings of food recovered in 2023."}, "metro": {"desc": "A choice-based fresh food market, plus programs on hunger's root causes: nutrition education, ID help, urban farming and organizing.", "tag": "Founded 1974", "address": "1100 E. 18th Ave., Denver", "phone": "303-860-7200", "impact": "Denver’s frontline anti-hunger organization."}, "sacred": {"desc": "Shelter and support for single mothers with children and single women experiencing homelessness, through In-House Stabilization, Transitional Housing and Follow-Up programs.", "tag": "Founded 1980 · Catholic roots, non-sectarian", "address": "2844 Lawrence St., Denver", "phone": "303-296-6686", "impact": "Helped 1,204 women, children and family members in 2024."}, "ppuw": {"desc": "Education, financial stability and health for El Paso and Teller counties. Runs 2-1-1, free tax prep and a Family Success Center with the Sunny Side Market and a Community Closet.", "tag": "Founded 1922", "address": "518 N. Nevada Ave., Colorado Springs", "phone": "", "impact": "Served 100,000+ people last year and reached 50,661 people through 2-1-1."}, "savio": {"desc": "In-home family therapy for children, youth and families (Medicaid accepted): teen behavioral concerns, trauma, parents in recovery (Bluestem), early childhood caregiver support, and licensed foster care.", "tag": "Founded 1966", "address": "", "phone": "", "impact": "Offices in Denver, Colorado Springs and Longmont, with about 210 staff."}, "amigas": {"desc": "A holiday Adopt a Family program where donors shop children’s need and wish lists and give food money for winter break, plus a year-round Empowerment Fund for groceries, rent, utilities and mental health. Families are referred by Denver and Aurora Public Schools social workers.", "tag": "Started 2009 · nonprofit since 2020", "address": "Gift drop-off: Wyatt Academy, 3620 Franklin St., Denver", "phone": "", "impact": "Started by two Title I first-grade teachers with 9 children in 2009; now 3,500+ children served. A small, volunteer-run group."}};
     const DONATE = {"cch": "https://www.coloradocoalition.org/donate", "drm": "https://my.denverrescuemission.org/denver-rescue-mission/checkout/drm-donate?campaign=325804", "urbanpeak": "https://urbanpeak.org/donate", "sfc": "https://www.sfcdenver.org/donate/financial/", "joshua": "https://milehighmin.org/donate/", "ccd": "https://ccdenver.org/donate/", "mhuw": "https://donate.unitedwaydenver.org/unitedwaydenver/get-involved/donate/give-now", "efaa": "https://www.efaa.org/donate/", "carmen": "https://secure.qgiv.com/for/sccc", "weecycle": "https://weecycle.org/get-involved/monetary-donation/", "ctk": "https://clothestokidsdenver.org/donate/", "voa": "https://www.voacolorado.org/?form=give&recurring=once", "sss": "https://www.seniorsupportservices.org/donate", "alh": "https://alittlehelp.org/donate/", "dsf": "https://denverscholarship.org/get-involved/donate/", "uplift": "https://coloradouplift.org/donate", "ihdf": "https://www.ihaveadreamboulder.org/give", "fbr": "https://give.foodbankrockies.org/page/76289/donate/1", "cfs": "https://communityfoodshare.org/ways-to-give/", "wdw": "https://www.wedontwaste.org/donate/", "metro": "https://www.metrocaring.org/donate", "sacred": "https://sacredhearthouse.com/donate/", "ppuw": "https://engage.ppunitedway.org/epledge/comm/SinglePageRegPledge.jsp", "savio": "https://www.saviohouse.org/general-donation", "amigas": "https://www.amigasinaction.org/donate", "mesa": "https://thrivingfamiliescolorado.org/give-now"};
     const SUG_KINDS = [['org', 'Add an organization', 'Which organization, where is it, and what is its website?'], ['fix', 'Fix information', 'Which card or page, and what should it say?'], ['idea', 'Make the site more useful', 'What were you trying to do, and what would have helped?'], ['other', 'Other', 'What would you like us to know?']];
@@ -1180,7 +1229,7 @@ class Component extends DCLogic {
         org: orgOf(n.org).name + (orgOf(n.org).real ? '' : ' (illustrative)'), place: n.town === 'Remote' ? 'Remote' : n.town + ', CO',
         typeLabel: T[n.type].label, badgeStyle: badge(n.type), shapeStyle: shapeStyle(n.type, 12),
         drive: n.mins ? n.mins + ' min drive' : 'From anywhere',
-        savedPressed: String(saved), saveLabel: saved ? 'Remove from your list' : 'Save to your list', heartFill: saved ? 'currentColor' : 'none',
+        savedPressed: String(saved), saveLabel: saved ? 'Remove from my favorites' : 'Save to my favorites', heartFill: saved ? 'currentColor' : 'none',
         toggleSave: () => { const s = Object.assign({}, st.saved); s[n.id] = !saved; set({ saved: s }); },
         hasHref: !!n.href, noHref: !n.href, linkStyle: 'min-height:44px;padding:0 18px;border:0;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;color:' + T[n.type].on + ';background:' + T[n.type].base,
         hasSite: !!orgOf(n.org).site, noSite: !orgOf(n.org).site, siteHref: orgOf(n.org).site || '',
@@ -1199,7 +1248,11 @@ class Component extends DCLogic {
     else if (sortSel === 'Most urgent') filtered = filtered.slice().sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0));
     else filtered = filtered.slice().sort((a, b) => a.order - b.order);
     const cards = filtered.map(decorate);
-    const savedList = NEEDS.filter((n) => st.saved[n.id]).map(decorate);
+    const viewIds = st.viewIds && st.viewIds.length ? st.viewIds : null;
+    const savedList = NEEDS.filter((n) => viewIds ? viewIds.indexOf(n.id) >= 0 : st.saved[n.id]).map(decorate);
+    const listIds = savedList.map((n) => n.id);
+    const shareUrl = location.origin + location.pathname + '#/list/' + listIds.join(',');
+    const shareText = (listIds.length ? 'My favorite ways to help, from Lookout:\n' + savedList.map((n) => '• ' + n.org + ': ' + n.ask).join('\n') + '\n\n' : '') + 'See the list: ' + shareUrl;
 
     const acts = {
       time: { title: 'Register for the Winter Wonderland', where: 'You will finish on Thriving Families’ own registration form for the Holiday Reunion on Saturday, Dec 12 at 191 Yuma St.', steps: ['Pick Session A (11–1, arrive 10:30) or Session B (2–4, arrive 1:30).', 'Fill in their form. They have not posted role or age rules, so ask if you are bringing a group.', 'Want to help plan the event? Email Alexis Kihle at AlexisKihle@thrivingfamiliescolorado.org.'], btn: 'Open the registration form', opens: 'Opens their Jotform sign-up', contact: 'Questions: call or text 720-504-4624' },
@@ -1219,16 +1272,18 @@ class Component extends DCLogic {
       orgName: actOrg.name, typeLabel: T[actRow.type].label, badgeStyle: badge(actRow.type), shapeStyle: shapeStyle(actRow.type, 12),
       title: rich ? rich.title : actRow.ask,
       where: rich ? rich.where : actRow.cadence + ' · ' + (actRow.town === 'Remote' ? 'From anywhere' : actRow.town + ', CO'),
-      steps: (rich ? rich.steps : genericSteps).map((t, i) => ({ n: i + 1, text: t })),
+      steps: (rich ? [rich.where].concat(rich.steps) : genericSteps).map((t, i) => ({ n: i + 1, text: t })),
       btn: actRow.actText, href: actHref,
       opens: actHost ? 'Opens ' + actHost + ' in a new tab' : 'Opens an email draft to them',
       contact: actRow.confirmed,
       btnStyle: 'display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;color:' + T[actRow.type].on + ';background:' + T[actRow.type].base,
       backToOrg: openOrg(actRow.org),
-      save: () => { const x = Object.assign({}, st.saved); x[actRow.id] = !actSaved; set({ saved: x }); }, saveLabel: actSaved ? 'Saved to your list' : 'Save for later',
+      save: () => { const x = Object.assign({}, st.saved); x[actRow.id] = !actSaved; set({ saved: x }); }, saveLabel: actSaved ? 'Saved to my favorites' : 'Save to my favorites',
       others: NEEDS.filter((n) => n.org === actRow.org && n.id !== actRow.id).map((n) => ({ label: T[n.type].label + ' · ' + n.ask, go: openAct(n.id), style: 'min-height:44px;text-align:left;padding:8px 12px;border:0;border-radius:4px;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;color:' + T[n.type].ink + ';background:' + T[n.type].soft }))
     };
     act.hasOthers = act.others.length > 0;
+    const orgQuery = (st.orgQ || '').trim().toLowerCase();
+    const orgMatches = ORGS.slice().sort((a, b) => a.name.localeCompare(b.name)).filter((o) => !orgQuery || (o.name + ' ' + o.town).toLowerCase().indexOf(orgQuery) >= 0);
     const ogOrg = orgOf(st.orgId || 'mesa') || ORGS[0];
     const ogInfo = ORG_INFO[ogOrg.id] || { desc: '', tag: '', address: '', phone: '', impact: '' };
     const ogRate = RATINGS.filter((r) => r.id === ogOrg.id)[0];
@@ -1290,10 +1345,26 @@ class Component extends DCLogic {
       sel: { whereSel: selStyle(whereSel !== 'any'), whenSel: selStyle(whenSel !== 'Any'), oftenSel: selStyle(oftenSel !== 'Any'), whoSel: selStyle(whoSel !== 'Any'), sortSel: selStyle(false) },
       pickWhere: (e) => set({ whereSel: e.target.value }), pickWhen: (e) => set({ whenSel: e.target.value }), pickOften: (e) => set({ oftenSel: e.target.value }), pickWho: (e) => set({ whoSel: e.target.value }), pickSort: (e) => set({ sort: e.target.value }),
       clearFilters: () => set({ whereSel: 'any', whenSel: 'Any', oftenSel: 'Any', whoSel: 'Any', sort: 'Soonest', ways: {} }),
+      advOpen: !!st.advOpen, advExpanded: st.advOpen ? 'true' : 'false', advCaret: st.advOpen ? '▲' : '▼',
+      advLabel: (() => { const n = [whereSel !== 'any', whenSel !== 'Any', oftenSel !== 'Any', whoSel !== 'Any'].filter(Boolean).length; return n ? 'Advanced filters · ' + n + ' on' : 'Advanced filters'; })(),
+      toggleAdv: () => set({ advOpen: !st.advOpen }),
       filterNote: cards.length + (cards.length === 1 ? ' way to help' : ' ways to help') + ' · drive times from Golden are approximate · Who applies to volunteer shifts only',
       isHome: st.screen === 'home', isResults: st.screen === 'results', isOrg: st.screen === 'org',
       isAct: st.screen === 'act', isShare: st.screen === 'share', isRatings: st.screen === 'ratings', isSuggest: st.screen === 'suggest',
-      goHome: go('home'), goResults: go('results'), goOrg: openOrg('mesa'), goShare: go('share'), goRatings: go('ratings'), goSuggest: go('suggest'),
+      orgQ: st.orgQ || '', orgListOpen: !!st.orgListOpen, orgExpanded: st.orgListOpen ? 'true' : 'false', orgCaret: st.orgListOpen ? '▲' : '▼',
+      orgPlaceholder: 'Search ' + ORGS.length + ' organizations',
+      orgOptions: orgMatches.map((o) => ({ name: o.name, town: o.town === 'Remote' ? 'Remote' : o.town + ', CO', current: String(o.id === st.orgId),
+        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:6px;cursor:pointer;text-align:left;font-size:15px;color:#18303C;background:' + (o.id === st.orgId ? '#F8DCC4' : 'transparent'),
+        go: () => set({ screen: 'org', orgId: o.id, orgQ: '', orgListOpen: false }) })),
+      orgNoMatch: orgMatches.length === 0,
+      orgType: (e) => set({ orgQ: e.target.value, orgListOpen: true }),
+      orgToggle: () => set({ orgListOpen: !st.orgListOpen }),
+      orgKey: (e) => {
+        if (e.key === 'Escape') set({ orgListOpen: false });
+        else if (e.key === 'Enter' && orgMatches.length) { e.preventDefault(); set({ screen: 'org', orgId: orgMatches[0].id, orgQ: '', orgListOpen: false }); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); if (!st.orgListOpen) set({ orgListOpen: true }); setTimeout(() => { const b = document.querySelector('#org-list button'); if (b) b.focus(); }, 0); }
+      },
+      goHome: go('home'), goResults: go('results'), goOrg: openOrg('mesa'), goExplore: go('org'), goShare: go('share'), goRatings: go('ratings'), goRatingsSection: () => { set({ screen: 'ratings', menuOpen: false, viewIds: undefined }); setTimeout(() => { const h = document.getElementById('h-ratings'); if (h) h.scrollIntoView(); }, 0); }, goSuggest: go('suggest'),
       wTime: wayTile('time'), wMoney: wayTile('money'), wGoods: wayTile('goods'), wSkills: wayTile('skills'),
       tTime: wayTile('time'), tMoney: wayTile('money'), tGoods: wayTile('goods'), tSkills: wayTile('skills'),
       townRows: townRows, needRows: needRows, orgChips: orgChips, closestText: closestText,
@@ -1326,7 +1397,15 @@ class Component extends DCLogic {
       actMoney: openAct('n20'),
       actSkills: openAct('n21'),
       act: act, done: !!st.done, notDone: !st.done, markDone: () => set({ done: true }),
-      copy: () => set({ copied: true }), copyLabel: st.copied ? 'Copied' : 'Copy',
+      copy: () => { try { navigator.clipboard.writeText(shareUrl); } catch (e) {} const el = document.getElementById('link'); if (el) { try { el.select(); } catch (e) {} } set({ copied: true }); },
+      shareUrl: shareUrl, shareText: shareText,
+      smsHref: 'sms:?&body=' + encodeURIComponent(shareText), mailHref: 'mailto:?subject=' + encodeURIComponent('My favorite ways to help, from Lookout') + '&body=' + encodeURIComponent(shareText),
+      sharedView: !!viewIds, ownList: !viewIds,
+      listEyebrow: viewIds ? 'Shared with you' : 'My favorites', listTitle: viewIds ? 'Favorites someone shared' : 'My favorites',
+      listSub: viewIds ? savedList.length + (savedList.length === 1 ? ' way' : ' ways') + ' to help. Save them to your favorites to keep them.' : savedList.length + (savedList.length === 1 ? ' saved way' : ' saved ways') + ' to help. Your favorites are saved in this browser, no account needed.',
+      emptyText: viewIds ? 'These ways to help are no longer listed.' : 'No favorites yet. Tap the heart on any card to save it here.',
+      saveShared: () => { const x = Object.assign({}, st.saved); listIds.forEach((id) => { x[id] = true; }); set({ saved: x, viewIds: undefined }); },
+      viewOwn: () => set({ viewIds: undefined }), copyLabel: st.copied ? 'Copied' : 'Copy',
       months: months,
       log: [
         { date: 'Oct 12', text: 'Dropped off diapers at Thriving Families' },
