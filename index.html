@@ -930,6 +930,9 @@ svg[aria-label^="Hairline panorama"] text,svg[aria-label^="Trail map"] text{disp
 </script>
 <script>
 
+const ORG_SLUG = { mesa: 'thriving-families' };
+const slugOrg = (id) => ORG_SLUG[id] || id;
+const orgFromSlug = (sl) => Object.keys(ORG_SLUG).filter((k) => ORG_SLUG[k] === sl)[0] || sl;
 class Component extends DCLogic {
   navOf(s) {
     s = s || {};
@@ -941,7 +944,7 @@ class Component extends DCLogic {
   }
   navHash(nav) {
     if (nav.screen === 'home') return location.pathname + location.search;
-    if (nav.screen === 'org') return '#/org/' + nav.orgId;
+    if (nav.screen === 'org') return '#/org/' + slugOrg(nav.orgId);
     if (nav.screen === 'act') return nav.actId ? '#/act/' + nav.actId : '#/act/type/' + nav.action;
     if (nav.screen === 'share' && nav.viewIds) return '#/list/' + nav.viewIds.join(',');
     if (nav.screen === 'ratings') return '#/about';
@@ -951,7 +954,7 @@ class Component extends DCLogic {
     const h = (location.hash || '').replace(/^#\/?/, '');
     if (location.hash.indexOf('#/') !== 0 || !h) return null;
     const p = h.split('/').map(decodeURIComponent);
-    if (p[0] === 'org' && p[1]) return { screen: 'org', orgId: p[1] };
+    if (p[0] === 'org' && p[1]) return { screen: 'org', orgId: orgFromSlug(p[1]) };
     if (p[0] === 'act' && p[1] === 'type' && p[2]) return { screen: 'act', action: p[2], actId: undefined };
     if (p[0] === 'act' && p[1]) return { screen: 'act', actId: p[1] };
     if (p[0] === 'list') return { screen: 'share', viewIds: (p[1] || '').split(',').filter(Boolean) };
@@ -981,9 +984,10 @@ class Component extends DCLogic {
     if (/charitynavigator|charitywatch|propublica|guidestar|candid\.org/.test(href)) return;
     const ctx = this.gcCtx || {}; const hit = ctx.actHref === href ? [ctx.orgId, ctx.actKind] : (this.gcLinks || {})[href];
     let org = hit ? hit[0] : ctx.orgId, kind = hit ? hit[1] : null;
+    if (/visit their website/i.test(a.textContent || '')) kind = 'website';
     if (!org) return;
     if (!kind) { const t = (a.textContent || '') + ' ' + href; kind = /donat|give|nest builder|sponsor|qgiv|checkout/i.test(t) ? 'donate' : /amazon|wish/i.test(t) ? 'wish-list' : /website/i.test(t) ? 'website' : 'other'; }
-    this.gcEvent('click/' + org + '/' + kind, ctx.nameOf ? ctx.nameOf(org) + ' · ' + kind : org + ' · ' + kind);
+    this.gcEvent('click/' + slugOrg(org) + '/' + kind, ctx.nameOf ? ctx.nameOf(org) + ' · ' + kind : org + ' · ' + kind);
   }
   componentDidMount() {
     const start = this.navFromHash();
